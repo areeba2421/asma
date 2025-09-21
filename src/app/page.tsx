@@ -1,103 +1,98 @@
+"use client";
 import Image from "next/image";
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="scroll-smooth font-sans">
+      {/* Navbar */}
+      <header className="p-4 bg-gray-900 text-white flex items-center justify-between sticky top-0 shadow-md z-50">
+        <div className="flex items-center gap-2">
+          <Image src="/logo.png" alt="Logo" width={40} height={40} className="rounded-full" />
+          <span className="text-lg font-bold">MyPortfolio</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <nav className="flex gap-6">
+          <a href="#home" className="hover:text-yellow-400">Home</a>
+          <a href="#about" className="hover:text-yellow-400">About</a>
+          <a href="#portfolio" className="hover:text-yellow-400">Portfolio</a>
+          <a href="#contact" className="hover:text-yellow-400">Contact</a>
+        </nav>
+      </header>
+
+      {/* Home Section */}
+      <section id="home" className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-center px-4">
+        <h1 className="text-5xl font-extrabold mb-4">👋 Hello, I'm Areeba</h1>
+        <p className="max-w-2xl text-lg mb-6">
+          A passionate <span className="font-semibold">Web Developer & Freelancer</span> creating beautiful and functional websites.
+        </p>
+        <Image src="/ebu.jpg" alt="Hero" width={350} height={250} className="rounded-2xl shadow-lg hover:scale-105 transition" />
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="min-h-screen flex flex-col items-center justify-center bg-gray-100 px-4">
+        <h1 className="text-4xl font-bold mb-6 text-gray-800">ℹ️ About Me</h1>
+        <p className="max-w-2xl text-center text-gray-700 mb-8">
+          I'm a web developer specialized in <span className="font-semibold">Next.js, TailwindCSS, and UI/UX design</span>.  
+          I help clients build modern, responsive, and scalable websites.
+        </p>
+
+        {/* Skills */}
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl">
+          <div className="bg-white p-6 rounded-xl shadow text-center hover:scale-105 transition">
+            <h2 className="text-xl font-semibold">⚡ Next.js</h2>
+            <p className="text-gray-600">Fast & scalable apps</p>
+          </div>
+          <div className="bg-white p-6 rounded-xl shadow text-center hover:scale-105 transition">
+            <h2 className="text-xl font-semibold">🎨 TailwindCSS</h2>
+            <p className="text-gray-600">Modern UI design</p>
+          </div>
+          <div className="bg-white p-6 rounded-xl shadow text-center hover:scale-105 transition">
+            <h2 className="text-xl font-semibold">🌐 SEO</h2>
+            <p className="text-gray-600">Boost online presence</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section */}
+      <section id="portfolio" className="min-h-screen flex flex-col items-center justify-center bg-white px-4">
+        <h1 className="text-4xl font-bold mb-10 text-gray-800">💼 My Portfolio</h1>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl">
+          <div className="bg-gray-100 rounded-xl shadow hover:scale-105 transition p-4">
+            <Image src="/ad.jpg" alt="Project 1" width={400} height={250} className="rounded-full mb-3" />
+            <h2 className="text-lg font-semibold">E-commerce Website</h2>
+            <p className="text-gray-600 text-sm">Next.js + Stripe Integration</p>
+          </div>
+          <div className="bg-gray-100 rounded-xl shadow hover:scale-105 transition p-4">
+            <Image src="/new.jpg" alt="Project 2" width={400} height={250} className="rounded-full mb-3" />
+            <h2 className="text-lg font-semibold">Portfolio Website</h2>
+            <p className="text-gray-600 text-sm">Next.js + TailwindCSS</p>
+          </div>
+          <div className="bg-gray-100 rounded-xl shadow hover:scale-105 transition p-4">
+            <Image src="/mic.jpg" alt="Project 3" width={400} height={250} className="rounded-full mb-3" />
+            <h2 className="text-lg font-semibold">Restaurant Website</h2>
+            <p className="text-gray-600 text-sm">Responsive design + booking</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="min-h-screen flex flex-col items-center justify-center bg-gray-900 text-white px-4">
+        <h1 className="text-4xl font-bold mb-6">📩 Contact Me</h1>
+        <p className="mb-6 text-gray-300">Let's work together on your next project!</p>
+
+        <form className="bg-white text-black p-8 rounded-xl shadow-xl space-y-4 w-96 mb-8">
+          <input type="text" placeholder="Your Name" className="w-full border rounded-lg p-3" />
+          <input type="email" placeholder="Your Email" className="w-full border rounded-lg p-3" />
+          <textarea placeholder="Your Message" rows={4} className="w-full border rounded-lg p-3"></textarea>
+          <button type="submit" className="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 w-full transition">Send Message</button>
+        </form>
+
+        {/* Social Links */}
+        <div className="flex gap-6 text-lg">
+          <a href="#" className="hover:text-yellow-400">🌐 Facebook</a>
+          <a href="#" className="hover:text-pink-400">📸 Instagram</a>
+          <a href="#" className="hover:text-sky-400">💼 LinkedIn</a>
+        </div>
+      </section>
     </div>
   );
 }
